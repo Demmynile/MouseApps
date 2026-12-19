@@ -13,7 +13,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "MouseApps | Apps people love to use",
   description: "MouseApps builds Cutty, JobCircle, Visz, NativeEar and StrongerHR, and offers expert consulting in data, software engineering, cloud and security.",
-  keywords: ["Cutty", "JobCircle", "Visz", "NativeEar", "StrongerHR", "consulting", "software engineering", "cloud deployment", "data analytics", "cybersecurity"],
+  keywords: ["Cutty", "JobCircle", "Visz", "NativeEar", "StrongerHR", "AI video generator", "short drama videos", "reels", "consulting", "software engineering", "cloud deployment", "data analytics", "cybersecurity"],
 };
 
 export default function RootLayout({

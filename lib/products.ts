@@ -1,7 +1,7 @@
 import {
   Scissors,
   Briefcase,
-  BarChart3,
+  Clapperboard,
   Headphones,
   Users,
   type LucideIcon,
@@ -58,7 +58,8 @@ export const products: Product[] = [
       cta: 'Book in seconds',
     },
   },
-  // DRAFT copy below: confirm/replace the JobCircle, Visz, NativeEar and StrongerHR text.
+  // Cutty and Visz copy is confirmed. JobCircle, NativeEar and StrongerHR copy is a
+  // starting point: review and replace when ready.
   {
     slug: 'jobcircle',
     name: 'JobCircle',
@@ -88,27 +89,29 @@ export const products: Product[] = [
   {
     slug: 'visz',
     name: 'Visz',
-    category: 'Data & Analytics',
-    tagline: 'Turn your data into visuals anyone can understand.',
+    category: 'AI Video',
+    tagline: 'AI-generated videos for short dramas and reels.',
     description:
-      'Visz connects to your data and turns it into clear, shareable charts and dashboards, so your whole team can see what is happening at a glance.',
+      'Visz is an AI-powered SaaS app that turns your ideas into ready-to-post videos. Create short dramas and reels in minutes, without a camera crew, actors or editing skills.',
     features: [
-      'Connect your data sources',
-      'Build charts without code',
-      'Share live dashboards with your team',
-      'Spot trends at a glance',
+      'Generate videos from a simple idea or script',
+      'Made for short dramas and reels',
+      'Vertical, ready-to-post formats',
+      'Create episodes in minutes, not days',
+      'No filming or editing skills needed',
+      'Runs in your browser, nothing to install',
     ],
-    icon: BarChart3,
-    gradient: 'from-violet-500 to-indigo-400',
+    icon: Clapperboard,
+    gradient: 'from-violet-500 to-fuchsia-500',
     hex: '#a78bfa',
     screen: {
-      title: 'This week at a glance',
+      title: 'Create your next reel',
       items: [
-        { label: 'Revenue', meta: 'Dashboard · updated 2 min ago' },
-        { label: 'Signups', meta: 'Chart · shared with team' },
-        { label: 'Retention', meta: 'Report · weekly' },
+        { label: 'Episode 1: The Secret', meta: 'Short drama · Ready' },
+        { label: 'Morning routine reel', meta: 'Reel · Generating…' },
+        { label: 'Plot twist teaser', meta: 'Reel · Draft' },
       ],
-      cta: 'Create a chart',
+      cta: 'Generate video',
     },
   },
   {
