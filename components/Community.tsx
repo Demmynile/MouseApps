@@ -1,7 +1,6 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Users, BookOpen, ArrowRight, GraduationCap } from 'lucide-react';
 import Link from 'next/link';
@@ -12,19 +11,17 @@ export default function Community() {
     <section className="py-20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          className="text-center space-y-4 mb-16"
+          className="mb-14 max-w-3xl space-y-4"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <Badge className="glass-card dark:text-white">Community</Badge>
-          <h2 className="text-4xl md:text-5xl font-bold">
-            <span className="bg-gradient-to-br from-foreground to-primary bg-clip-text text-transparent">
-              Join Our Tech Community
-            </span>
+          <p className="section-eyebrow">Community</p>
+          <h2 className="text-4xl font-extrabold tracking-tight text-foreground md:text-6xl">
+            Join our tech community
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-foreground/75 md:text-xl">
             Connect, learn, and grow with thousands of tech professionals
           </p>
         </motion.div>

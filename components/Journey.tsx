@@ -1,91 +1,98 @@
 'use client';
 
-import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { Compass, Map as MapIcon, Rocket, TrendingUp } from 'lucide-react';
+import { useRef } from 'react';
 
 const journeySteps = [
   {
     number: '01',
     title: 'Discovery',
-    description: 'We dive deep into your business goals, challenges, and current infrastructure to understand your unique needs',
+    icon: Compass,
+    description:
+      'We dive deep into your business goals, challenges, and current infrastructure to understand your unique needs.',
   },
   {
     number: '02',
     title: 'Strategy',
-    description: 'Together, we craft a comprehensive roadmap and technical strategy tailored to your objectives',
+    icon: MapIcon,
+    description: 'Together, we craft a clear roadmap and technical strategy tailored to your objectives.',
   },
   {
     number: '03',
-    title: 'Implementation',
-    description: 'Our expert team executes the plan with precision, keeping you informed at every milestone',
+    title: 'Build',
+    icon: Rocket,
+    description: 'Our team designs and ships with precision, keeping you informed at every milestone.',
   },
   {
     number: '04',
     title: 'Growth',
-    description: 'We support your success with ongoing optimization, training, and continuous improvement',
+    icon: TrendingUp,
+    description: 'We support your success with ongoing optimization, training, and continuous improvement.',
   },
 ];
 
 export default function Journey() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 55%'] });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
+
   return (
-    <section className="py-20 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="relative scroll-mt-24 py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          className="text-center space-y-4 mb-16"
+          className="mb-16 max-w-3xl space-y-4"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <Badge className="glass-card dark:text-white">The Journey</Badge>
-          <h2 className="text-4xl md:text-5xl font-bold">
-            <span className="bg-gradient-to-br from-foreground to-primary bg-clip-text text-transparent">
-              How We Work Together
-            </span>
+          <p className="section-eyebrow">How we work</p>
+          <h2 className="text-4xl font-extrabold tracking-tight text-foreground md:text-6xl">
+            From idea to launch, together.
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            A proven process that ensures your success at every stage
-          </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {journeySteps.map((step, index) => (
+        <div ref={ref} className="relative">
+          {/* Track + scroll-linked progress line */}
+          <div aria-hidden className="absolute top-7 bottom-7 left-7 w-0.5 bg-border lg:top-7 lg:right-[12.5%] lg:bottom-auto lg:left-[12.5%] lg:h-0.5 lg:w-auto">
             <motion.div
-              key={step.number}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="relative"
-            >
-              <Card className="glass-card border-border/50 p-6 h-full hover:glass-strong transition-all duration-300 group dark:bg-card/90 bg-background/80">
-                <div className="space-y-4">
-                  {/* Step Number */}
-                  <div className="flex items-center justify-between">
-                    <span className="text-6xl font-bold bg-gradient-to-br from-primary to-accent bg-clip-text text-transparent opacity-50">
-                      {step.number}
-                    </span>
-                    {index < journeySteps.length - 1 && (
-                      <ArrowRight className="hidden lg:block w-5 h-5 text-primary/30 absolute -right-8 top-12" />
-                    )}
+              className="h-full w-full origin-top bg-gradient-to-b from-primary to-pink-500 lg:hidden"
+              style={{ scaleY: progress }}
+            />
+            <motion.div
+              className="hidden h-full w-full origin-left bg-gradient-to-r from-primary to-pink-500 lg:block"
+              style={{ scaleX: progress }}
+            />
+          </div>
+
+          <ol className="grid gap-10 lg:grid-cols-4 lg:gap-6">
+            {journeySteps.map((step, index) => {
+              const Icon = step.icon;
+              return (
+                <motion.li
+                  key={step.number}
+                  className="relative flex gap-5 lg:flex-col lg:items-center lg:text-center"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-80px' }}
+                  transition={{ duration: 0.5, delay: index * 0.12 }}
+                >
+                  <motion.span
+                    className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-foreground text-background shadow-lg"
+                    whileHover={{ rotate: -8, scale: 1.1 }}
+                  >
+                    <Icon className="h-6 w-6" />
+                  </motion.span>
+                  <div className="space-y-2 pt-1 lg:pt-4">
+                    <p className="text-sm font-bold tracking-widest text-primary">STEP {step.number}</p>
+                    <h3 className="text-2xl font-bold text-foreground">{step.title}</h3>
+                    <p className="leading-relaxed text-foreground/75">{step.description}</p>
                   </div>
-
-                  {/* Title */}
-                  <h3 className="text-2xl font-bold">{step.title}</h3>
-
-                  {/* Description */}
-                  <p className="text-muted-foreground text-sm leading-relaxed">
-                    {step.description}
-                  </p>
-
-                  {/* Decorative Line */}
-                  <div className="h-1 w-12 bg-gradient-to-r from-primary to-accent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-              </Card>
-            </motion.div>
-          ))}
+                </motion.li>
+              );
+            })}
+          </ol>
         </div>
       </div>
     </section>

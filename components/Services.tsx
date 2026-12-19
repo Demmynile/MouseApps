@@ -1,7 +1,6 @@
 'use client';
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import TiltCard from '@/components/TiltCard';
 import { Button } from '@/components/ui/button';
 import {
   Database,
@@ -74,35 +73,26 @@ const services = [
 ];
 
 export default function Services() {
-  const fadeInUp = {
-    initial: { opacity: 0, y: 40 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "-100px" },
-    transition: { duration: 0.6 },
-  };
-
   return (
-    <section id="services" className="py-20 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="services" className="relative scroll-mt-24 py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          className="text-center space-y-4 mb-16"
+          className="mb-14 max-w-3xl space-y-4"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <Badge className="glass-card dark:text-white">Our Services</Badge>
-          <h2 className="text-4xl md:text-5xl font-bold">
-            <span className="bg-gradient-to-br from-foreground to-primary bg-clip-text text-transparent">
-              What We Offer
-            </span>
+          <p className="section-eyebrow">Consulting services</p>
+          <h2 className="text-4xl font-extrabold tracking-tight text-foreground md:text-6xl">
+            Need help building yours?
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive solutions tailored to your business needs
+          <p className="text-lg text-foreground/75 md:text-xl">
+            The same team that builds our products can help you plan, build and scale your own.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
@@ -110,48 +100,39 @@ export default function Services() {
                 key={service.slug}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true, margin: '-80px' }}
+                transition={{ duration: 0.6, delay: index * 0.08 }}
               >
-                <Card
-                  className="glass-card border-border/50 hover:glass-strong transition-all duration-300 group h-full dark:bg-card/90 bg-background/80"
-                >
-                <CardHeader>
-                  <div
-                    className={`w-14 h-14 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-4`}
-                  >
-                    <Icon className="w-7 h-7 text-white" />
-                  </div>
-                  <CardTitle className="text-2xl">{service.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <p className="text-muted-foreground">
-                    {service.description}
-                  </p>
-
-                  <div className="space-y-2">
-                    {service.features.map((feature) => (
+                <TiltCard className="rounded-3xl border border-border bg-card shadow-lg transition-shadow hover:shadow-2xl">
+                  <div className="flex h-full flex-col gap-6 p-7 md:p-8">
+                    <div className="flex items-center justify-between">
                       <div
-                        key={feature}
-                        className="flex items-center space-x-2"
+                        className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${service.color} shadow-md transition-transform duration-300 group-hover/tilt:scale-110 group-hover/tilt:-rotate-6`}
                       >
-                        <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0" />
-                        <span className="text-sm">{feature}</span>
+                        <Icon className="h-7 w-7 text-white" />
                       </div>
-                    ))}
+                      <span className="text-5xl font-extrabold text-foreground/10">0{index + 1}</span>
+                    </div>
+                    <div className="space-y-2">
+                      <h3 className="text-2xl font-bold text-foreground">{service.title}</h3>
+                      <p className="text-foreground/75">{service.description}</p>
+                    </div>
+                    <ul className="grid gap-2 sm:grid-cols-2">
+                      {service.features.map((feature) => (
+                        <li key={feature} className="flex items-center gap-2 text-sm font-medium text-foreground">
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link href={`/services/${service.slug}`} className="mt-auto">
+                      <Button variant="outline" className="group/btn w-full">
+                        Learn more
+                        <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
+                      </Button>
+                    </Link>
                   </div>
-
-                  <Link href={`/services/${service.slug}`}>
-                    <Button
-                      variant="outline"
-                      className="w-full"
-                    >
-                      Learn More
-                      <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
+                </TiltCard>
               </motion.div>
             );
           })}

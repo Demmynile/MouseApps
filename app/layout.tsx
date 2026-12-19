@@ -11,9 +11,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "MouseApps - Digital Consulting",
-  description: "Expert consulting in Data, Software Engineering, Cloud Deployment, and Security. Join our thriving tech community and access our LMS platform.",
-  keywords: ["consulting", "software engineering", "cloud deployment", "data analytics", "cybersecurity", "tech community", "LMS"],
+  title: "MouseApps | Apps people love to use",
+  description: "MouseApps builds Cutty, JobCircle, Visz, NativeEar and StrongerHR, and offers expert consulting in data, software engineering, cloud and security.",
+  keywords: ["Cutty", "JobCircle", "Visz", "NativeEar", "StrongerHR", "consulting", "software engineering", "cloud deployment", "data analytics", "cybersecurity"],
 };
 
 export default function RootLayout({

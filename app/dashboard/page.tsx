@@ -93,7 +93,7 @@ export default async function DashboardPage() {
                     Pick a time that works best for your next session
                   </p>
                 </div>
-                <Link href="/community">
+                <Link href="/#contact">
                   <Button className="w-full">
                     Schedule Meeting Time
                   </Button>
@@ -147,7 +147,7 @@ export default async function DashboardPage() {
                   <p className="text-muted-foreground">
                     No upcoming meetings scheduled yet
                   </p>
-                  <Link href="/community">
+                  <Link href="/#contact">
                     <Button variant="outline" className="glass">
                       Choose a Meeting Time
                     </Button>
@@ -169,7 +169,7 @@ export default async function DashboardPage() {
                   <p className="text-muted-foreground">
                     Your completed sessions will appear here
                   </p>
-                  <Link href="/community">
+                  <Link href="/#contact">
                     <Button variant="outline" className="glass">
                       Schedule Your First Meeting
                     </Button>

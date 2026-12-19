@@ -1,164 +1,135 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, CalendarDays, MousePointerClick, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import dynamic from 'next/dynamic';
+import { products } from '@/lib/products';
+import { useProductStore } from '@/store/useProductStore';
+import { cn } from '@/lib/utils';
 
 const Hero3D = dynamic(() => import('./Hero3D'), {
   ssr: false,
-  loading: () => null,
+  loading: () => (
+    <div className="flex h-full w-full items-center justify-center">
+      <div className="h-48 w-48 animate-pulse rounded-full bg-gradient-to-br from-primary/30 to-pink-400/30 blur-2xl" />
+    </div>
+  ),
 });
 
-export default function Hero() {
-  const fadeInUp = {
-    initial: { opacity: 0, y: 30 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6 },
-  };
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const } },
+};
 
-  const staggerContainer = {
-    animate: {
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
+export default function Hero() {
+  const selected = useProductStore((s) => s.selected);
+  const select = useProductStore((s) => s.select);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* 3D Background */}
-      {/* <Hero3D /> */}
-      
-      {/* Animated Background Blobs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.5, 0.3],
-          }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl"
-          animate={{
-            scale: [1.2, 1, 1.2],
-            opacity: [0.5, 0.3, 0.5],
-          }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            ease: 'easeInOut',
-            delay: 2,
-          }}
-        />
+    <section className="relative overflow-hidden pt-28 pb-16 md:pt-32 lg:min-h-screen lg:pb-24">
+      {/* Background glow */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -top-32 left-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
+        <div className="absolute right-0 bottom-0 h-80 w-80 rounded-full bg-pink-400/15 blur-3xl" />
+        <div className="hero-grid absolute inset-0" />
       </div>
 
-      <motion.div
-        className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 z-10"
-        variants={staggerContainer}
-        initial="initial"
-        animate="animate"
-      >
-        <div className="text-center space-y-8">
-          {/* Badge */}
-          <motion.div {...fadeInUp}>
-            <div className="inline-flex items-center space-x-2 glass-card px-4 py-2 rounded-full backdrop-blur-xl bg-background/60 shadow-2xl">
-              <Sparkles className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium drop-shadow-lg dark:text-white">
-                Empowering Digital Innovation
-              </span>
-            </div>
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <motion.div
+          className="space-y-8 text-center lg:text-left"
+          initial="hidden"
+          animate="show"
+          variants={{ show: { transition: { staggerChildren: 0.1 } } }}
+        >
+          <motion.div variants={fadeUp}>
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-background/80 px-4 py-2 text-sm font-semibold text-foreground shadow-sm backdrop-blur">
+              <Sparkles className="h-4 w-4 text-primary" />
+              5 products, built in-house
+            </span>
           </motion.div>
 
-          {/* Main Heading */}
           <motion.h1
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight drop-shadow-2xl px-4 leading-tight"
-            style={{ lineHeight: '1.3' }}
-            {...fadeInUp}
+            variants={fadeUp}
+            className="text-5xl leading-[1.05] font-extrabold tracking-tight text-foreground sm:text-6xl lg:text-7xl"
           >
-            <span className="block text-foreground drop-shadow-2xl mb-4" style={{ filter: 'drop-shadow(0 4px 20px rgba(0,0,0,0.5))' }}>
-              Transform Your
-            </span>
-            <span className="block bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent" style={{ 
-              WebkitTextFillColor: 'transparent',
-              WebkitBackgroundClip: 'text',
-              backgroundClip: 'text',
-              fontWeight: '900'
-            }}>
-              Digital Future
-            </span>
+            We build apps
+            <br />
+            <span className="text-gradient-animated">people love to use.</span>
           </motion.h1>
 
-          {/* Subtitle */}
           <motion.p
-            className="max-w-3xl mx-auto text-xl md:text-2xl font-medium backdrop-blur-sm bg-background/30 dark:bg-background/50 px-8 py-4 rounded-2xl shadow-sm text-foreground"
-            {...fadeInUp}
+            variants={fadeUp}
+            className="mx-auto max-w-xl text-lg leading-relaxed text-foreground/80 md:text-xl lg:mx-0"
           >
-            Expert consulting in Data, Software Engineering, Cloud Deployment,
-            and Security. Join our thriving tech community.
+            MouseApps designs, builds and ships apps like Cutty and StrongerHR, and helps teams do the same
+            with expert consulting in data, software, cloud and security.
           </motion.p>
 
-          {/* CTA Buttons */}
           <motion.div
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4"
-            {...fadeInUp}
+            variants={fadeUp}
+            className="flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start"
           >
-            <Link href="/#services">
-              <Button size="lg" className="group shadow-2xl text-lg px-8 py-6 h-auto">
-                Explore Services
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <Link href="/#products">
+              <Button size="lg" className="group h-auto px-7 py-4 text-base shadow-lg shadow-primary/25">
+                Explore our products
+                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Button>
             </Link>
-            <Link href="/community">
-              <Button size="lg" variant="outline" className="shadow-2xl backdrop-blur-xl bg-background/60 text-lg px-8 py-6 h-auto">
-                Join Community
+            <Link href="/#contact">
+              <Button size="lg" variant="outline" className="h-auto bg-background/80 px-7 py-4 text-base">
+                <CalendarDays className="mr-2 h-5 w-5" />
+                Book a free call
               </Button>
             </Link>
           </motion.div>
 
-          {/* Stats */}
-          <motion.div
-            className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-12 max-w-4xl mx-auto"
-            variants={staggerContainer}
-          >
-            {[
-              { label: 'Projects Delivered', value: '500+' },
-              { label: 'Happy Clients', value: '250+' },
-              { label: 'Community Members', value: '10K+' },
-              { label: 'Success Rate', value: '99%' },
-            ].map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                className="glass-card p-6 rounded-2xl backdrop-blur-xl bg-background/70 shadow-2xl"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{
-                  duration: 0.5,
-                  delay: 0.8 + index * 0.1,
-                }}
-                whileHover={{
-                  scale: 1.05,
-                  transition: { duration: 0.2 },
-                }}
-              >
-                <div className="text-3xl md:text-4xl font-bold text-primary drop-shadow-lg">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-foreground/80 mt-1 drop-shadow-md">
-                  {stat.label}
-                </div>
-              </motion.div>
-            ))}
+          {/* Product chips: pick one and the 3D orb and showcase follow */}
+          <motion.div variants={fadeUp} className="space-y-3">
+            <p className="text-sm font-medium text-muted-foreground">Tap a product to preview it</p>
+            <div className="flex flex-wrap justify-center gap-2 lg:justify-start">
+              {products.map((p) => {
+                const Icon = p.icon;
+                const isActive = p.slug === selected;
+                return (
+                  <button
+                    key={p.slug}
+                    type="button"
+                    onClick={() => select(p.slug)}
+                    aria-pressed={isActive}
+                    className={cn(
+                      'inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-semibold transition-all',
+                      isActive
+                        ? 'border-transparent bg-foreground text-background shadow-md'
+                        : 'border-border bg-background/80 text-foreground hover:-translate-y-0.5 hover:border-primary/40',
+                    )}
+                  >
+                    <span className={cn('flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br', p.gradient)}>
+                      <Icon className="h-3 w-3 text-white" />
+                    </span>
+                    {p.name}
+                  </button>
+                );
+              })}
+            </div>
           </motion.div>
-        </div>
-      </motion.div>
+        </motion.div>
+
+        {/* 3D scene */}
+        <motion.div
+          className="relative h-[340px] sm:h-[420px] lg:h-[580px]"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.2 }}
+        >
+          <Hero3D />
+          <div className="pointer-events-none absolute bottom-2 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-border bg-background/80 px-3 py-1.5 text-xs font-medium text-foreground/80 backdrop-blur">
+            <MousePointerClick className="h-3.5 w-3.5 text-primary" />
+            Move your mouse · click the orb
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }
