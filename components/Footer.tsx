@@ -155,19 +155,21 @@ export default function Footer() {
               <li className="flex items-start space-x-2">
                 <Mail className="w-4 h-4 mt-0.5 flex-shrink-0" />
                 <a
-                  href="mailto:hello@linttech.com"
+                  href="mailto:admin@mouseapps.tech"
                   className="hover:text-primary transition-colors"
                 >
-                  hello@linttech.com
+                  admin@mouseapps.tech
                 </a>
               </li>
               <li className="flex items-start space-x-2">
                 <Phone className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <span>+1 (555) 123-4567</span>
+                <a href="tel:+2348134346887" className="hover:text-primary transition-colors">
+                  +234 813 434 6887
+                </a>
               </li>
               <li className="flex items-start space-x-2">
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <span>San Francisco, CA</span>
+                <span>Lagos, Nigeria</span>
               </li>
             </ul>
           </motion.div>
