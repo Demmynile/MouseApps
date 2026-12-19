@@ -32,44 +32,75 @@ export default function Chatbot() {
     scrollToBottom();
   }, [messages]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim() || isLoading) return;
+  const sendMessage = async (text: string) => {
+    const userMessage = text.trim();
+    if (!userMessage || isLoading) return;
 
-    const userMessage = input.trim();
     setInput('');
-    setMessages((prev) => [...prev, { role: 'user', content: userMessage }]);
+    // The greeting is UI-only; the API conversation must start with the visitor.
+    const history: Message[] = [...messages, { role: 'user', content: userMessage }];
+    setMessages(history);
     setIsLoading(true);
 
-    // Simulate AI response (replace with actual API call)
-    setTimeout(() => {
-      const response = getResponse(userMessage);
-      setMessages((prev) => [...prev, { role: 'assistant', content: response }]);
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history.slice(1) }),
+      });
+
+      if (!res.ok || !res.body) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error ?? 'Something went wrong. Please try again.');
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let started = false;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const chunk = decoder.decode(value, { stream: true });
+        if (!chunk) continue;
+        if (!started) {
+          started = true;
+          setIsLoading(false);
+          setMessages((prev) => [...prev, { role: 'assistant', content: chunk }]);
+        } else {
+          setMessages((prev) => {
+            const next = [...prev];
+            const last = next[next.length - 1];
+            next[next.length - 1] = { ...last, content: last.content + chunk };
+            return next;
+          });
+        }
+      }
+      if (!started) throw new Error('No response. Please try again.');
+    } catch (error) {
+      const message =
+        error instanceof Error && error.message
+          ? error.message
+          : 'Something went wrong. Please try again.';
+      setMessages((prev) => [
+        ...prev,
+        { role: 'assistant', content: `${message} You can also email admin@mouseapps.tech.` },
+      ]);
+    } finally {
       setIsLoading(false);
-    }, 1000);
-  };
-
-  const getResponse = (question: string): string => {
-    const lowerQuestion = question.toLowerCase();
-
-    if (lowerQuestion.includes('service') || lowerQuestion.includes('what do you do')) {
-      return 'We offer expert consulting in Data Science, Software Engineering, Cloud Deployment, and Security. We help businesses transform their digital infrastructure with cutting-edge solutions.';
-    } else if (lowerQuestion.includes('data') || lowerQuestion.includes('analytics')) {
-      return 'Our Data Science services include analytics dashboards, predictive modeling, ETL pipelines, and data visualization. We process millions of transactions daily and deliver actionable insights.';
-    } else if (lowerQuestion.includes('cloud') || lowerQuestion.includes('deployment')) {
-      return 'We provide cloud deployment solutions using AWS, Azure, and GCP. Our services include containerization with Docker/Kubernetes, CI/CD pipelines, and infrastructure automation.';
-    } else if (lowerQuestion.includes('security') || lowerQuestion.includes('secure')) {
-      return 'Security is our priority. We offer penetration testing, vulnerability assessments, secure architecture design, and compliance consulting to keep your systems safe.';
-    } else if (lowerQuestion.includes('cutty') || lowerQuestion.includes('hair') || lowerQuestion.includes('braid') || lowerQuestion.includes('wig')) {
-      return 'Cutty is the easiest way to book your next haircut, braids or wig install. Find top stylists near you, see real-time availability and book in seconds. You can preview styles on your own photo with AI, chat with your stylist, shop their favourite products and earn rewards on every visit.';
-    } else if (lowerQuestion.includes('product') || lowerQuestion.includes('project') || lowerQuestion.includes('app') || lowerQuestion.includes('work')) {
-      return 'We build and run five products: Cutty, JobCircle, Visz, NativeEar and StrongerHR. Scroll to the Products section to see what each one does, or ask me about Cutty!';
-    } else if (lowerQuestion.includes('contact') || lowerQuestion.includes('meeting') || lowerQuestion.includes('consultation')) {
-      return 'You can schedule a free 30-minute consultation through our Calendly widget in the contact section, or reach out directly through our contact form!';
-    } else {
-      return 'I can tell you about our products (Cutty, JobCircle, Visz, NativeEar and StrongerHR) and our consulting services in Data, Software Engineering, Cloud Deployment and Security. What would you like to know more about?';
     }
   };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    void sendMessage(input);
+  };
+
+  const suggestions = [
+    'What is Cutty?',
+    'What products do you build?',
+    'Can you help build my app?',
+    'How do I book a call?',
+  ];
 
   return (
     <>
@@ -129,10 +160,25 @@ export default function Chatbot() {
                             : 'glass-card border border-border/50 dark:bg-card dark:text-foreground bg-background/80 shadow-md'
                         }`}
                       >
-                        <p className="text-sm">{message.content}</p>
+                        <p className="text-sm whitespace-pre-wrap break-words">{message.content}</p>
                       </div>
                     </motion.div>
                   ))}
+
+                  {messages.length === 1 && !isLoading && (
+                    <div className="flex flex-wrap gap-2">
+                      {suggestions.map((q) => (
+                        <button
+                          key={q}
+                          type="button"
+                          onClick={() => void sendMessage(q)}
+                          className="rounded-full border border-primary/30 bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+                        >
+                          {q}
+                        </button>
+                      ))}
+                    </div>
+                  )}
 
                   {isLoading && (
                     <motion.div
@@ -157,7 +203,9 @@ export default function Chatbot() {
                   <Input
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder="Ask me anything..."
+                    placeholder="Ask about our products or services..."
+                    maxLength={2000}
+                    aria-label="Message the MouseApps Assistant"
                     className="glass-card border-border/50 shadow-lg"
                     disabled={isLoading}
                   />
