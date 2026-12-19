@@ -3,12 +3,22 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { SignInButton, SignedIn, SignedOut, UserButton } from '@clerk/nextjs';
 import ThemeToggle from '@/components/ThemeToggle';
 
+const links = [
+  { href: '/#products', label: 'Products' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#about', label: 'How we work' },
+  { href: '/#contact', label: 'Contact' },
+];
+
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -49,31 +59,16 @@ export default function Navigation() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <Link
-              href="/#services"
-              className="text-sm font-medium hover:text-primary transition-colors dark:text-white"
-            >
-              Services
-            </Link>
-            <Link
-              href="/community"
-              className="text-sm font-medium hover:text-primary transition-colors dark:text-white"
-            >
-              Community
-            </Link>
-            <Link
-              href="/#about"
-              className="text-sm font-medium hover:text-primary transition-colors dark:text-white"
-            >
-              About
-            </Link>
-            <Link
-              href="/#contact"
-              className="text-sm font-medium hover:text-primary transition-colors dark:text-white"
-            >
-              Contact
-            </Link>
+          <div className="hidden md:flex items-center gap-6 lg:gap-8">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm font-semibold text-foreground/80 transition-colors hover:text-primary"
+              >
+                {link.label}
+              </Link>
+            ))}
             <ThemeToggle />
             <SignedOut>
               <SignInButton mode="modal">
@@ -111,34 +106,16 @@ export default function Navigation() {
       {isMobileMenuOpen && (
         <div className="md:hidden bg-background/95 backdrop-blur-xl border-t border-border">
           <div className="px-4 pt-2 pb-4 space-y-2">
-            <Link
-              href="/#services"
-              className="block px-3 py-2 rounded-lg text-foreground font-medium hover:bg-accent hover:text-primary transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Services
-            </Link>
-            <Link
-              href="/community"
-              className="block px-3 py-2 rounded-lg text-foreground font-medium hover:bg-accent hover:text-primary transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Community
-            </Link>
-            <Link
-              href="/#about"
-              className="block px-3 py-2 rounded-lg text-foreground font-medium hover:bg-accent hover:text-primary transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              About
-            </Link>
-            <Link
-              href="/#contact"
-              className="block px-3 py-2 rounded-lg text-foreground font-medium hover:bg-accent hover:text-primary transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Contact
-            </Link>
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="block px-3 py-2 rounded-lg text-foreground font-semibold hover:bg-accent hover:text-primary transition-colors"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {link.label}
+              </Link>
+            ))}
             <div className="pt-2 flex flex-col space-y-2">
               <div className="flex items-center justify-center py-2">
                 <ThemeToggle />
@@ -164,6 +141,13 @@ export default function Navigation() {
           </div>
         </div>
       )}
+
+      {/* Page scroll progress */}
+      <motion.div
+        aria-hidden
+        className="absolute bottom-0 left-0 right-0 h-0.5 origin-left bg-gradient-to-r from-primary via-pink-500 to-amber-400"
+        style={{ scaleX: progress }}
+      />
     </nav>
   );
 }

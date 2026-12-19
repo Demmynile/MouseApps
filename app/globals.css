@@ -49,21 +49,21 @@
   --radius: 1rem;
   --background: oklch(0.98 0.005 250);
   --foreground: oklch(0.145 0.01 250);
-  --card: oklch(1 0 0 / 0.4);
+  --card: oklch(1 0 0 / 0.92);
   --card-foreground: oklch(0.145 0.01 250);
-  --popover: oklch(1 0 0 / 0.7);
+  --popover: oklch(1 0 0 / 0.95);
   --popover-foreground: oklch(0.145 0.01 250);
-  --primary: oklch(0.5 0.15 250);
+  --primary: oklch(0.52 0.2 265);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.96 0.01 250 / 0.5);
   --secondary-foreground: oklch(0.205 0.01 250);
   --muted: oklch(0.97 0.01 250 / 0.3);
-  --muted-foreground: oklch(0.556 0.01 250);
+  --muted-foreground: oklch(0.45 0.015 250);
   --accent: oklch(0.94 0.05 250 / 0.6);
   --accent-foreground: oklch(0.205 0.01 250);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0.01 250 / 0.2);
-  --input: oklch(0.922 0.01 250 / 0.3);
+  --border: oklch(0.88 0.01 250);
+  --input: oklch(0.88 0.01 250);
   --ring: oklch(0.5 0.15 250 / 0.5);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -88,21 +88,21 @@
 .dark {
   --background: oklch(0.12 0.01 250);
   --foreground: oklch(0.985 0.005 250);
-  --card: oklch(0.18 0.01 250 / 0.4);
+  --card: oklch(0.19 0.015 260 / 0.92);
   --card-foreground: oklch(0.985 0.005 250);
-  --popover: oklch(0.18 0.01 250 / 0.7);
+  --popover: oklch(0.19 0.015 260 / 0.95);
   --popover-foreground: oklch(0.985 0.005 250);
-  --primary: oklch(0.65 0.18 250);
+  --primary: oklch(0.7 0.17 265);
   --primary-foreground: oklch(0.1 0.01 250);
   --secondary: oklch(0.25 0.01 250 / 0.5);
   --secondary-foreground: oklch(0.985 0.005 250);
   --muted: oklch(0.22 0.01 250 / 0.3);
-  --muted-foreground: oklch(0.708 0.01 250);
+  --muted-foreground: oklch(0.78 0.01 250);
   --accent: oklch(0.3 0.05 250 / 0.6);
   --accent-foreground: oklch(0.985 0.005 250);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 0.1);
-  --input: oklch(1 0 0 / 0.15);
+  --border: oklch(1 0 0 / 0.14);
+  --input: oklch(1 0 0 / 0.18);
   --ring: oklch(0.65 0.18 250 / 0.5);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
@@ -129,6 +129,10 @@
     @apply border-border outline-ring/50;
   }
   
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-gradient-to-br from-background via-background to-primary/5;
     min-height: 100vh;
@@ -198,4 +202,75 @@
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+
+/* ---------- Redesign utilities ---------- */
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.section-eyebrow::before {
+  content: '';
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.text-gradient-animated {
+  background: linear-gradient(90deg, var(--primary), #ec4899, #f59e0b, var(--primary));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: gradient-pan 8s ease-in-out infinite;
+}
+
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 75%);
+}
+
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 1.5rem)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee,
+  .text-gradient-animated,
+  .liquid-shine::before {
+    animation: none;
+  }
 }

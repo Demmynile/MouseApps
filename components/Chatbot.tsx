@@ -17,7 +17,7 @@ export default function Chatbot() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
-      content: 'Hi! I\'m here to help you learn about MouseApps and our services. Ask me anything about what we do!',
+      content: 'Hi! I\'m here to help you learn about MouseApps, our products and our services. Ask me anything!',
     },
   ]);
   const [input, setInput] = useState('');
@@ -60,14 +60,14 @@ export default function Chatbot() {
       return 'We provide cloud deployment solutions using AWS, Azure, and GCP. Our services include containerization with Docker/Kubernetes, CI/CD pipelines, and infrastructure automation.';
     } else if (lowerQuestion.includes('security') || lowerQuestion.includes('secure')) {
       return 'Security is our priority. We offer penetration testing, vulnerability assessments, secure architecture design, and compliance consulting to keep your systems safe.';
-    } else if (lowerQuestion.includes('community') || lowerQuestion.includes('learn')) {
-      return 'Join our thriving tech community with 10K+ members! We offer tutorials, workshops, networking events, and access to our LMS platform for continuous learning.';
-    } else if (lowerQuestion.includes('project') || lowerQuestion.includes('work')) {
-      return 'We\'ve delivered 500+ projects for 250+ happy clients, including predictive maintenance systems, computer vision platforms, AI chatbots, and scalable microservices with 99.9% uptime.';
+    } else if (lowerQuestion.includes('cutty') || lowerQuestion.includes('hair') || lowerQuestion.includes('braid') || lowerQuestion.includes('wig')) {
+      return 'Cutty is the easiest way to book your next haircut, braids or wig install. Find top stylists near you, see real-time availability and book in seconds. You can preview styles on your own photo with AI, chat with your stylist, shop their favourite products and earn rewards on every visit.';
+    } else if (lowerQuestion.includes('product') || lowerQuestion.includes('project') || lowerQuestion.includes('app') || lowerQuestion.includes('work')) {
+      return 'We build and run five products: Cutty, JobCircle, Visz, NativeEar and StrongerHR. Scroll to the Products section to see what each one does, or ask me about Cutty!';
     } else if (lowerQuestion.includes('contact') || lowerQuestion.includes('meeting') || lowerQuestion.includes('consultation')) {
       return 'You can schedule a free 30-minute consultation through our Calendly widget in the contact section, or reach out directly through our contact form!';
     } else {
-      return 'I can help you learn about our services in Data Science, Software Engineering, Cloud Deployment, and Security. We also have a thriving tech community you can join. What would you like to know more about?';
+      return 'I can tell you about our products (Cutty, JobCircle, Visz, NativeEar and StrongerHR) and our consulting services in Data, Software Engineering, Cloud Deployment and Security. What would you like to know more about?';
     }
   };
 

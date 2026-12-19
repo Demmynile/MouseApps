@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { motion } from 'framer-motion';
+import { products } from '@/lib/products';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -48,8 +49,8 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm text-muted-foreground dark:text-gray-200">
-              Empowering businesses with cutting-edge digital solutions in data,
-              software engineering, cloud, and security.
+              We build apps people love to use, and help businesses build
+              theirs with data, software, cloud and security expertise.
             </p>
             <div className="flex space-x-3">
               <a
@@ -123,47 +124,22 @@ export default function Footer() {
             </ul>
           </motion.div>
 
-          {/* Community */}
+          {/* Products */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <h3 className="font-semibold mb-4 dark:text-white">Community</h3>
+            <h3 className="font-semibold mb-4 dark:text-white">Products</h3>
             <ul className="space-y-2 text-sm text-muted-foreground dark:text-gray-200">
-              <li>
-                <Link
-                  href="/community"
-                  className="hover:text-primary transition-colors"
-                >
-                  Join Community
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/community#lms"
-                  className="hover:text-primary transition-colors"
-                >
-                  LMS Platform
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/community#resources"
-                  className="hover:text-primary transition-colors"
-                >
-                  Resources
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/community#events"
-                  className="hover:text-primary transition-colors"
-                >
-                  Events
-                </Link>
-              </li>
+              {products.map((p) => (
+                <li key={p.slug}>
+                  <Link href="/#products" className="hover:text-primary transition-colors">
+                    {p.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </motion.div>
 
