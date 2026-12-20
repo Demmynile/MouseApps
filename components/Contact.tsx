@@ -59,7 +59,7 @@ useEffect(() => {
   };
 
   return (
-    <section id="contact" className="py-20 relative">
+    <section id="contact" className="relative scroll-mt-20 py-16 md:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* <motion.div
           className="text-center space-y-4 mb-16"
@@ -81,24 +81,20 @@ useEffect(() => {
         </motion.div> */}
 
         <motion.div
-          className="mt-16 max-w-4xl mx-auto"
+          className="mx-auto max-w-4xl"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          {/* Header Outside Container */}
-          <div className="text-center mb-8">
-            <div className="flex items-center justify-center space-x-3 mb-4">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <Calendar className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="text-3xl font-bold bg-gradient-to-br from-foreground to-primary bg-clip-text text-transparent">
-                Schedule a Meeting
-              </h3>
-            </div>
-            <p className="text-muted-foreground">
-              Book a free 30-minute consultation with our team
+          {/* Header */}
+          <div className="mb-8 space-y-3 text-center">
+            <p className="section-eyebrow justify-center">Contact</p>
+            <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+              Schedule a meeting
+            </h2>
+            <p className="text-base text-foreground/75 sm:text-lg">
+              Book a free 30-minute consultation with our team.
             </p>
           </div>
 
@@ -108,7 +104,7 @@ useEffect(() => {
               <div 
                 className="calendly-inline-widget" 
                 data-url="https://calendly.com/balogun80/30min?hide_event_type_details=1&hide_gdpr_banner=1"
-                style={{ minWidth: '320px', height: '700px' }}
+                style={{ minWidth: '280px', height: '700px' }}
               />
             </CardContent>
           </Card>

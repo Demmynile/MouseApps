@@ -4,8 +4,6 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { SignInButton, SignedIn, SignedOut, UserButton } from '@clerk/nextjs';
 import ThemeToggle from '@/components/ThemeToggle';
 
 const links = [
@@ -70,21 +68,6 @@ export default function Navigation() {
               </Link>
             ))}
             <ThemeToggle />
-            <SignedOut>
-              <SignInButton mode="modal">
-                <Button variant="outline">
-                  Sign In
-                </Button>
-              </SignInButton>
-            </SignedOut>
-            <SignedIn>
-              <Link href="/dashboard">
-                <Button variant="outline">
-                  Dashboard
-                </Button>
-              </Link>
-              <UserButton afterSignOutUrl="/" />
-            </SignedIn>
           </div>
 
           {/* Mobile Menu Button */}
@@ -110,33 +93,23 @@ export default function Navigation() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="block px-3 py-2 rounded-lg text-foreground font-semibold hover:bg-accent hover:text-primary transition-colors"
+                className="block px-3 py-3 rounded-lg text-base text-foreground font-semibold hover:bg-accent hover:text-primary transition-colors"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/#contact"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="mt-2 flex min-h-12 items-center justify-center rounded-xl bg-primary px-4 font-semibold text-primary-foreground"
+            >
+              Book a free call
+            </Link>
             <div className="pt-2 flex flex-col space-y-2">
               <div className="flex items-center justify-center py-2">
                 <ThemeToggle />
               </div>
-              <SignedOut>
-                <SignInButton mode="modal">
-                  <Button variant="outline" className="w-full">
-                    Sign In
-                  </Button>
-                </SignInButton>
-              </SignedOut>
-              <SignedIn>
-                <Link href="/dashboard" onClick={() => setIsMobileMenuOpen(false)}>
-                  <Button variant="outline" className="w-full">
-                    Dashboard
-                  </Button>
-                </Link>
-                <div className="flex items-center justify-center py-2">
-                  <UserButton afterSignOutUrl="/" />
-                </div>
-              </SignedIn>
             </div>
           </div>
         </div>

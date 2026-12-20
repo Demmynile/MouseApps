@@ -97,10 +97,10 @@ export default function Products() {
   const Icon = product.icon;
 
   return (
-    <section id="products" ref={sectionRef} className="relative scroll-mt-24 py-24">
+    <section id="products" ref={sectionRef} className="relative scroll-mt-20 py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          className="mb-14 max-w-3xl space-y-4"
+          className="mb-10 max-w-3xl space-y-4 md:mb-14"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -121,7 +121,7 @@ export default function Products() {
           onMouseLeave={() => setHovering(false)}
         >
           {/* Product list */}
-          <div role="tablist" aria-label="MouseApps products" aria-orientation="vertical" onKeyDown={onKeyDown} className="flex gap-3 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+          <div role="tablist" aria-label="MouseApps products" aria-orientation="vertical" onKeyDown={onKeyDown} className="scrollbar-hide -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 lg:flex-col lg:overflow-visible lg:pb-0">
             {products.map((p) => {
               const PIcon = p.icon;
               const active = p.slug === selected;
@@ -135,8 +135,9 @@ export default function Products() {
                   aria-controls="product-panel"
                   tabIndex={active ? 0 : -1}
                   onClick={() => select(p.slug)}
+                  data-track={`Product tab: ${p.name}`}
                   className={cn(
-                    'group relative flex min-w-[220px] shrink-0 items-center gap-4 overflow-hidden rounded-2xl border p-4 text-left transition-all lg:min-w-0',
+                    'group relative flex min-w-[190px] shrink-0 snap-start items-center gap-3 overflow-hidden rounded-2xl border p-3 text-left transition-all sm:min-w-[220px] sm:gap-4 sm:p-4 lg:min-w-0',
                     active
                       ? 'border-foreground/15 bg-card shadow-xl'
                       : 'border-border bg-background/60 hover:border-foreground/15 hover:bg-card/70',
@@ -164,7 +165,7 @@ export default function Products() {
           </div>
 
           {/* Product detail */}
-          <div id="product-panel" role="tabpanel" aria-labelledby={`product-tab-${product.slug}`} className="min-h-[560px]">
+          <div id="product-panel" role="tabpanel" aria-labelledby={`product-tab-${product.slug}`} className="lg:min-h-[560px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={product.slug}
@@ -175,7 +176,7 @@ export default function Products() {
                 className="h-full"
               >
                 <TiltCard max={5} spotlight={`${product.hex}33`} className="rounded-3xl border border-border bg-card shadow-2xl">
-                  <div className="grid h-full items-center gap-8 p-6 md:grid-cols-[minmax(0,1fr)_auto] md:p-10">
+                  <div className="grid h-full items-center gap-8 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_auto] md:p-10">
                     <div className="space-y-6">
                       <div className="flex items-center gap-3">
                         <span className={cn('flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br', product.gradient)}>
@@ -204,8 +205,8 @@ export default function Products() {
                           </motion.li>
                         ))}
                       </ul>
-                      <Link href={product.href ?? '/#contact'} {...(product.href ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                        <Button size="lg" className="group mt-2">
+                      <Link href={product.href ?? '/#contact'} data-track={`Ask about ${product.name}`} {...(product.href ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                        <Button size="lg" className="group mt-2 w-full sm:w-auto">
                           {product.href ? `Visit ${product.name}` : `Ask us about ${product.name}`}
                           <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                         </Button>

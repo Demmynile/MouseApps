@@ -106,15 +106,17 @@ export default function Chatbot() {
     <>
       {/* Chat Toggle Button */}
       <motion.div
-        className="fixed bottom-6 right-6 z-50"
+        className="fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6"
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ delay: 1, duration: 0.3 }}
       >
         <Button
           onClick={() => setIsOpen(!isOpen)}
+          data-track={isOpen ? 'Chat: close' : 'Chat: open'}
           size="lg"
-          className="w-16 h-16 rounded-full shadow-2xl bg-gradient-to-br from-primary to-accent hover:scale-110 transition-transform"
+          aria-label={isOpen ? 'Close chat' : 'Chat with the MouseApps Assistant'}
+          className="h-14 w-14 sm:h-16 sm:w-16 rounded-full shadow-2xl bg-gradient-to-br from-primary to-accent hover:scale-110 transition-transform"
         >
           {isOpen ? <X className="w-6 h-6" /> : <MessageCircle className="w-6 h-6" />}
         </Button>
@@ -128,7 +130,7 @@ export default function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 100, scale: 0.8 }}
             transition={{ duration: 0.3 }}
-            className="fixed bottom-28 right-6 z-50 w-[90vw] sm:w-96 max-h-[600px]"
+            className="fixed inset-x-3 bottom-20 z-50 sm:inset-x-auto sm:right-6 sm:bottom-28 sm:w-96"
           >
             <Card className="glass-strong border-border/50 shadow-[0_20px_80px_rgba(0,0,0,0.5)] bg-background/95 backdrop-blur-2xl overflow-hidden">
               <CardHeader className="bg-gradient-to-br from-primary/20 to-accent/20 border-b border-border/50 shadow-lg">
@@ -140,7 +142,7 @@ export default function Chatbot() {
                 </CardTitle>
               </CardHeader>
 
-              <CardContent className="p-4 flex flex-col h-[400px] bg-background/95">
+              <CardContent className="p-4 flex flex-col h-[min(400px,calc(100dvh-14rem))] bg-background/95">
                 {/* Messages */}
                 <div className="flex-1 overflow-y-auto space-y-4 mb-4 scrollbar-hide">
                   {messages.map((message, index) => (
@@ -172,6 +174,7 @@ export default function Chatbot() {
                           key={q}
                           type="button"
                           onClick={() => void sendMessage(q)}
+                          data-track={`Chat suggestion: ${q}`}
                           className="rounded-full border border-primary/30 bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
                         >
                           {q}

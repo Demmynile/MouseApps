@@ -6,7 +6,11 @@ const isProtectedRoute = createRouteMatcher([
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
-  if (isProtectedRoute(req)) await auth.protect();
+  // Signed-out visitors are sent to the admin login page. The dashboard page
+  // itself also checks that the signed-in user is on the ADMIN_EMAILS list.
+  if (isProtectedRoute(req)) {
+    await auth.protect({ unauthenticatedUrl: new URL('/admin', req.url).toString() });
+  }
 });
 
 export const config = {

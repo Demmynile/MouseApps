@@ -74,10 +74,10 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="relative scroll-mt-24 py-24">
+    <section id="services" className="relative scroll-mt-20 py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          className="mb-14 max-w-3xl space-y-4"
+          className="mb-10 max-w-3xl space-y-4 md:mb-14"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -104,7 +104,7 @@ export default function Services() {
                 transition={{ duration: 0.6, delay: index * 0.08 }}
               >
                 <TiltCard className="rounded-3xl border border-border bg-card shadow-lg transition-shadow hover:shadow-2xl">
-                  <div className="flex h-full flex-col gap-6 p-7 md:p-8">
+                  <div className="flex h-full flex-col gap-6 p-5 sm:p-7 md:p-8">
                     <div className="flex items-center justify-between">
                       <div
                         className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${service.color} shadow-md transition-transform duration-300 group-hover/tilt:scale-110 group-hover/tilt:-rotate-6`}

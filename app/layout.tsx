@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { ClerkProvider } from '@clerk/nextjs';
 import "./globals.css";
+import AnalyticsTracker from "@/components/AnalyticsTracker";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -28,6 +29,7 @@ export default function RootLayout({
           className={`${plusJakarta.variable} antialiased font-sans`}
         >
           {children}
+          <AnalyticsTracker />
         </body>
       </html>
     </ClerkProvider>

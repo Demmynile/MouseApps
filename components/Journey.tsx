@@ -38,10 +38,10 @@ export default function Journey() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
 
   return (
-    <section id="about" className="relative scroll-mt-24 py-24">
+    <section id="about" className="relative scroll-mt-20 py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          className="mb-16 max-w-3xl space-y-4"
+          className="mb-10 max-w-3xl space-y-4 md:mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
