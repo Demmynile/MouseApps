@@ -23,15 +23,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
-      <html lang="en">
-        <body
-          className={`${plusJakarta.variable} antialiased font-sans`}
-        >
+    <html lang="en">
+      <body
+        className={`${plusJakarta.variable} antialiased font-sans`}
+      >
+        <ClerkProvider>
           {children}
           <AnalyticsTracker />
-        </body>
-      </html>
-    </ClerkProvider>
+        </ClerkProvider>
+      </body>
+    </html>
   );
 }
